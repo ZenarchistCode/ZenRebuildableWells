@@ -5,5 +5,6 @@ modded class SledgeHammer
         super.SetActions();
 
         AddAction(ActionZenBuildWell);
+        AddAction(ActionZenDestroyWell);
     }
 }

@@ -31,7 +31,8 @@ modded class MissionServer
 	{
 		Print("[ZenRebuildableWells] Start object dump.");
 
-		vector centerPos = GetGame().ConfigGetVector(string.Format("CfgWorlds %1 centerPosition", GetGame().GetWorldName()));
+		vector centerPosBroken = GetGame().ConfigGetVector(string.Format("CfgWorlds %1 centerPosition", GetGame().GetWorldName()));
+		vector centerPos = Vector(centerPosBroken[0], centerPosBroken[2], centerPosBroken[1]); // Coordinates are wrong. Of course they are.
 
 		// Get all objects on the map in a 20km radius from the center of that 20km radius (enough for most maps?)
 		array<Object> objectsOnMap = new array<Object>;
@@ -90,7 +91,7 @@ modded class MissionServer
 					}
 				}
 
-				if (foundWell || !GetZenRebuildableWellsConfig().RespawnRebuildableWells)
+				if (foundWell)
 				{
 					// Skip this loop - a persistent well already exists here.
 					continue;

@@ -1,7 +1,7 @@
 class ZenRebuildableWellsConfig
 {
 	// Static constant config version (is NOT saved to json)
-	static const string CONFIG_VERSION = "1";
+	static const string CONFIG_VERSION = "2";
 
 	static const string WELL_STATIC_P3D = "misc_well.p3d";
 	static const string WELL_REBUILDABLE_TYPE = "Zen_RebuildableWell";
@@ -18,6 +18,7 @@ class ZenRebuildableWellsConfig
 	int DamageTool;
 	bool RespawnRebuildableWells;
 	bool DeleteRebuildableWells;
+	bool AllowDismantleWell;
 
 	void Load()
 	{
@@ -34,6 +35,7 @@ class ZenRebuildableWellsConfig
 			}
 			else
 			{
+				Save();
 				return;
 			}
 		}
@@ -42,6 +44,7 @@ class ZenRebuildableWellsConfig
 		DamageTool = 100;
 		RespawnRebuildableWells = true;
 		DeleteRebuildableWells = false;
+		AllowDismantleWell = true;
 
 		Save();
 	}

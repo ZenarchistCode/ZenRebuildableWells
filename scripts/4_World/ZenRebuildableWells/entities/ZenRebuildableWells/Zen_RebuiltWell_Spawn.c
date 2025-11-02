@@ -54,6 +54,12 @@ class Zen_RebuiltWell_Spawn extends ItemBase
 		newObj.SetOrientation(ori);
 		newObj.Update();
 
+		Zen_RebuiltWell myWell = Zen_RebuiltWell.Cast(newObj);
+		if (myWell)
+		{
+			myWell.SetZenWellSpawner(this); // for enable dismantle
+		}
+
 		Print("[ZenRebuildableWells] Spawned " + newObj.GetType() + " @ " + newObj.GetPosition() + " - lifetime=" + newObj.GetLifetime());
 	}
 
