@@ -10,7 +10,7 @@ class Zen_RebuildableWell extends ItemBase
 	{
 		super.DeferredInit();
 
-		if (GetGame().IsDedicatedServer())
+		if (g_Game.IsDedicatedServer())
 		{
 			SetScale(0.01);
 			SetAllowDamage(false);

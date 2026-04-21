@@ -1,14 +1,18 @@
-﻿class CfgPatches
+/*
+	(c) 2026 | ZenRebuildableWells | Zenarchist
+*/
+
+class CfgPatches
 {
 	class ZenRebuildableWells
 	{
-		requiredVersion = 0.1;
 		requiredAddons[] =
 		{
 			"DZ_Data",
 			"DZ_Scripts",
 			"DZ_Gear_Tools",
-			"DZ_Gear_Consumables"
+			"DZ_Gear_Consumables",
+			"ZenModCore"
 		};
 	};
 };
@@ -17,17 +21,13 @@ class CfgMods
 {
 	class ZenRebuildableWells
 	{
-		dir = "ZenRebuildableWells";
-		name = "Zen's Rebuildable Wells";
 		author = "Zenarchist";
-		credits = "";
-		version = "1.0";
 		type = "mod";
-		dependencies[] = 
-		{ 
-			"Game", 
-			"World", 
-			"Mission" 
+		dependencies[]=
+		{
+			"Game",
+			"World",
+			"Mission"
 		};
 		class defs
 		{
@@ -38,44 +38,28 @@ class CfgMods
 					"ZenRebuildableWells/data/gui/pipe.imageset"
 				};
 			};
-			class engineScriptModule
-			{
-				files[]=
-				{
-					//"ZenRebuildableWells/scripts/1_Core",
-					"ZenRebuildableWells/scripts/Common"
-				};
-			};
-			class gameLibScriptModule
-			{
-				files[]=
-				{
-					//"ZenRebuildableWells/scripts/2_GameLib",
-					"ZenRebuildableWells/scripts/Common"
-				};
-			};
 			class gameScriptModule
 			{
+				value = "";
 				files[] = 
 				{ 
-					"ZenRebuildableWells/scripts/Common",
 					"ZenRebuildableWells/scripts/3_Game"
 				};
 			};
 			class worldScriptModule
 			{
+				value = "";
 				files[] = 
 				{ 
-					"ZenRebuildableWells/scripts/Common",
 					"ZenRebuildableWells/scripts/4_World"
 				};
 			};
 			class missionScriptModule
 			{
+				value = "";
 				files[] = 
 				{ 
-					"ZenRebuildableWells/scripts/Common",
-					"ZenRebuildableWells/scripts/5_mission"
+					"ZenRebuildableWells/scripts/5_Mission"
 				};
 			};
 		};

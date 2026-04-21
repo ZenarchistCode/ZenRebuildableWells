@@ -4,7 +4,7 @@ class Zen_RebuiltWell_Spawn extends ItemBase
 	{
 		super.DeferredInit();
 
-		if (GetGame().IsDedicatedServer())
+		if (g_Game.IsDedicatedServer())
 		{
 			SetScale(0.01);
 			SetAllowDamage(false);
@@ -23,9 +23,9 @@ class Zen_RebuiltWell_Spawn extends ItemBase
 	{
 		super.EEDelete(parent);
 
-		if (GetGame().IsDedicatedServer())
+		if (g_Game.IsDedicatedServer())
 		{
-			EntityAI newObj = EntityAI.Cast(GetGame().CreateObject(ZenRebuildableWellsConfig.WELL_REBUILDABLE_TYPE, vector.Zero));
+			EntityAI newObj = EntityAI.Cast(g_Game.CreateObject(ZenRebuildableWellsConfig.WELL_REBUILDABLE_TYPE, vector.Zero));
 			if (!newObj)
 			{
 				Error("Failed to spawn well!");
@@ -43,7 +43,7 @@ class Zen_RebuiltWell_Spawn extends ItemBase
 		vector pos = GetPosition();
 		vector ori = GetOrientation();
 
-		EntityAI newObj = EntityAI.Cast(GetGame().CreateObject(ZenRebuildableWellsConfig.WELL_BUILT_TYPE, vector.Zero));
+		EntityAI newObj = EntityAI.Cast(g_Game.CreateObject(ZenRebuildableWellsConfig.WELL_BUILT_TYPE, vector.Zero));
 		if (!newObj)
 		{
 			Error("Failed to spawn well " + ZenRebuildableWellsConfig.WELL_BUILT_TYPE);
