@@ -24,7 +24,7 @@ class ZenRebuildableWellsConfig: ZenObjectHookConfigBase
 	// -------------------------
 	override string GetCurrentVersion() 
 	{ 
-		return "1.29.1"; 
+		return "1.29.2"; 
 	}
 	
 	override void OnRegistered()

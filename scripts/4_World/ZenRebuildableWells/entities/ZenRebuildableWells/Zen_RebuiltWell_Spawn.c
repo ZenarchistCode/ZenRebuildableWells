@@ -9,11 +9,13 @@ class Zen_RebuiltWell_Spawn extends ItemBase
 			SetScale(0.01);
 			SetAllowDamage(false);
 
-			if (GetEconomyProfile().GetLifetime() == 1800) // default persistence = no types.xml entry?
+			if (GetEconomyProfile().GetLifetime() == 1800) // default persistence = no types.xml entry. Set to infinite life
 			{
-				SetLifetimeMax(999999);
-				SetLifetime(999999);
+				SetLifetimeMax(316224000);
+				SetLifetime(316224000);
 			}
+
+			//IncreaseLifetimeUp(); // This will make the well NEVER despawn. Some admins might want the well to despawn so players have to rebuild it.
 
 			SpawnZenWell();
 		}

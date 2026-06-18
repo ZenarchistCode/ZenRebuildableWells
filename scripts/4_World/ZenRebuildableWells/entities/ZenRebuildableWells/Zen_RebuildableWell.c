@@ -15,10 +15,48 @@ class Zen_RebuildableWell extends ItemBase
 			SetScale(0.01);
 			SetAllowDamage(false);
 
-			if (GetEconomyProfile().GetLifetime() == 1800) // default persistence = no types.xml entry?
+			// This object is the well-spawner. It should ALWAYS remain persistent. The reason it is a persistent entity
+			// is so that the attached build items do not despawn, otherwise I'd have just made this a static scope=1 house object.
+			SetLifetimeMax(316224000);
+			SetLifetime(316224000);
+			IncreaseLifetimeUp();
+
+			// Remove any accidental duplicates on server startup
+			array<Object> objects = new array<Object>;
+			g_Game.GetObjectsAtPosition3D(GetPosition(), 1, objects, null);
+			
+			foreach (Object obj : objects)
 			{
-				SetLifetimeMax(999999);
-				SetLifetime(999999);
+				if (obj == this)
+					continue;
+
+				Zen_RebuiltWell rebuiltWell = Zen_RebuiltWell.Cast(obj);
+				if (rebuiltWell)
+				{
+					DeleteSafe();
+					continue;
+				}
+
+				Zen_RebuiltWell_Spawn rebultWellSpawn = Zen_RebuiltWell_Spawn.Cast(obj);
+				if (rebultWellSpawn)
+				{
+					DeleteSafe();
+					continue;
+				}
+
+				Zen_RebuildableWell duplicateWell = Zen_RebuildableWell.Cast(obj);
+				if (!duplicateWell)
+					continue;
+
+				// Prioritize keeping any well which already has attachments on it
+				if (duplicateWell.IsEmpty())
+				{
+					duplicateWell.DeleteSafe();
+				}
+				else 
+				{
+					DeleteSafe();
+				}
 			}
 		}
 	}
