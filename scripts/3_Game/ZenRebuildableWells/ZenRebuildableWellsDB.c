@@ -6,15 +6,7 @@ static ZenRebuildableWellsDB GetZenRebuildableWellsDB()
 	return g_ZenRebuildableWellsDB;
 }
 
-modded class ZenConfigRegister
-{
-	override void RegisterPreload()
-	{
-		super.RegisterPreload();
-		RegisterType(ZenRebuildableWellsDB);
-	}
-}
-
+[ZenRegisterConfig(ZenRebuildableWellsDB)]
 class ZenRebuildableWellsDB: ZenObjectHookDbBase
 {
 	// -------------------------

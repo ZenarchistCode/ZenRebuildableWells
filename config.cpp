@@ -120,6 +120,73 @@ class CfgVehicles
 			"Material_MetalWire",
 			"ZenWells_Pipe"
 		};
+
+		class GUIInventoryAttachmentsProps
+		{
+			class ZenWellMaterials
+			{
+				name = "$STR_CfgVehicles_ZenRebuildableWell0";
+				description = "";
+				attachmentSlots[] = { "ZenWells_WoodenPlanks", "ZenWells_Nails", "ZenWells_Stones", "Material_MetalWire", "ZenWells_Pipe" };
+				icon = "set:zenpipe image:zenpipe";
+			};
+		};
+
+		class Construction
+		{
+			class zen_well
+			{
+				class zen_well_pump
+				{
+					name = "$STR_CfgVehicles_ZenRebuildableWell0";
+					id = 1;
+					is_base = 1;
+					build_action_type = 48; // Heavy tools (sledgehammer) or excavation tools (pickaxe).
+					dismantle_action_type = 0;
+					material_type = 4;
+					required_parts[] = {};
+					conflicted_parts[] = {};
+					collision_data[] = {};
+					class Materials
+					{
+						class WoodenPlanks
+						{
+							type = "WoodenPlank";
+							slot_name = "ZenWells_WoodenPlanks";
+							quantity = 4;
+						};
+
+						class Nails
+						{
+							type = "Nail";
+							slot_name = "ZenWells_Nails";
+							quantity = 50;
+						};
+
+						class Stones
+						{
+							type = "Stone";
+							slot_name = "ZenWells_Stones";
+							quantity = 4;
+						};
+
+						class MetalWire
+						{
+							type = "MetalWire";
+							slot_name = "Material_MetalWire";
+							quantity = -1;
+						};
+
+						class Pipe
+						{
+							type = "Pipe";
+							slot_name = "ZenWells_Pipe";
+							quantity = -1;
+						};
+					};
+				};
+			};
+		};
 	};
 
 	class Zen_RebuiltWell_Spawn : Inventory_Base

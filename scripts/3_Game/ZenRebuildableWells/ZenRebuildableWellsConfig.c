@@ -8,15 +8,7 @@ static ZenRebuildableWellsConfig GetZenRebuildableWellsConfig()
 	return g_ZenRebuildableWellsConfig;
 }
 
-modded class ZenConfigRegister
-{
-	override void RegisterPreload()
-	{
-		super.RegisterPreload();
-		RegisterType(ZenRebuildableWellsConfig); // auto-create + auto-load
-	}
-}
-
+[ZenRegisterConfig(ZenRebuildableWellsConfig)]
 class ZenRebuildableWellsConfig: ZenObjectHookConfigBase
 {
 	// -------------------------

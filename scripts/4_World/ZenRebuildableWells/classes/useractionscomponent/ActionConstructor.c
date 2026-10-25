@@ -4,7 +4,6 @@ modded class ActionConstructor
     {
         super.RegisterActions(actions);
 
-        actions.Insert(ActionZenBuildWell);
         actions.Insert(ActionZenDestroyWell);
     }
 }

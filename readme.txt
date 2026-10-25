@@ -4,6 +4,8 @@ This mod adds the ability to rebuild defunct wells. It requires all the attached
 
 Required materials: 4 planks, 50 nails, 4 stones, 1 metal wire and 1 metal pipe.
 
+On DayZ 1.30, rebuilding uses the native construction action and build information GUI. Attach the materials and build with a sledgehammer or pickaxe. The existing DamageTool setting and rebuilt-well lifetime/dismantling behavior still apply.
+
 Click here to see which wells I mean - they're all over Livonia + Chernarus: https://github.com/ZenarchistCode/ZenModPack/wiki/Zen's-Rebuildable-Wells
 
 They're usually in remote areas, great for building an off-grid home!
